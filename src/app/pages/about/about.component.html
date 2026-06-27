@@ -1,0 +1,68 @@
+<app-page-hero
+  eyebrow="About Exploducator"
+  title='Our story is the story of <span class="text-gold">global learning.</span>'
+  description="A global education growth and transformation organization helping institutions, professionals and learners navigate the future of education."
+></app-page-hero>
+
+<section class="mx-auto grid max-w-6xl gap-16 px-6 py-28 md:grid-cols-2">
+  <app-reveal>
+    <div>
+      <span class="font-mono text-xs uppercase tracking-[0.3em] text-gold">Vision</span>
+      <h2 class="mt-3 font-display text-3xl font-bold tracking-tighter">
+        To become the world's most trusted education ecosystem and thought leadership platform.
+      </h2>
+    </div>
+  </app-reveal>
+  <app-reveal [delay]="120">
+    <div>
+      <span class="font-mono text-xs uppercase tracking-[0.3em] text-gold">Mission</span>
+      <p class="mt-3 font-serif text-xl leading-relaxed text-muted-foreground">
+        To democratize access to educational opportunities, empower institutions, certify
+        professionals and create meaningful global collaborations.
+      </p>
+    </div>
+  </app-reveal>
+</section>
+
+<section class="border-y border-midnight/10 bg-secondary px-6 py-24">
+  <div class="mx-auto max-w-6xl">
+    <app-reveal>
+      <span class="font-mono text-xs uppercase tracking-[0.3em] text-gold">Core Values</span>
+      <h2 class="mt-3 font-display text-3xl font-bold tracking-tighter">What we stand for</h2>
+    </app-reveal>
+    <div class="mt-12 grid grid-cols-2 gap-px bg-midnight/10 md:grid-cols-4 lg:grid-cols-7">
+      <div *ngFor="let v of values; let i = index">
+        <app-reveal [delay]="i * 60" class="h-full">
+          <div class="bg-ivory p-6 h-full">
+            <div class="font-mono text-[10px] text-gold">0{{ i + 1 }}</div>
+            <div class="mt-3 font-display font-bold">{{ v }}</div>
+          </div>
+        </app-reveal>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-5xl px-6 py-28">
+  <app-reveal>
+    <span class="font-mono text-xs uppercase tracking-[0.3em] text-gold">Roadmap</span>
+    <h2 class="mt-3 font-display text-4xl font-bold tracking-tighter">Five-year horizon</h2>
+  </app-reveal>
+  <div class="mt-12 space-y-px bg-midnight/10">
+    <div *ngFor="let r of roadmap; let i = index">
+      <app-reveal [delay]="i * 80">
+        <div class="flex items-center gap-8 bg-ivory p-6">
+          <span class="font-mono text-xl text-gold">{{ r.year }}</span>
+          <span class="font-display text-lg font-bold">{{ r.label }}</span>
+        </div>
+      </app-reveal>
+    </div>
+  </div>
+  <app-reveal [delay]="300">
+    <div class="mt-12">
+      <a routerLink="/founder-message" class="font-mono text-[10px] uppercase tracking-[0.3em] text-midnight hover:text-gold">
+        Read the founder's message →
+      </a>
+    </div>
+  </app-reveal>
+</section>

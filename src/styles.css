@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: oklch(0.98 0.012 90);
+  --color-cream-warm: oklch(0.96 0.018 85);
+  --color-sage: oklch(0.86 0.04 140);
+  --color-sage-soft: oklch(0.91 0.03 140);
+  --color-forest: oklch(0.38 0.08 145);
+  --color-forest-dark: oklch(0.28 0.07 145);
+  --color-ink: oklch(0.18 0.02 150);
+  --color-blush: oklch(0.88 0.04 35);
+  --color-gold: oklch(0.78 0.12 85);
+  --color-midnight: oklch(0.15 0.02 240);
+  --color-ivory: oklch(0.99 0.005 90);
+  --color-card: oklch(0.99 0.008 90);
+
+  --font-display: "Outfit", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Newsreader", serif;
+
+  --animate-float-slow: float 8s ease-in-out infinite;
+  --animate-float-slower: float 12s ease-in-out infinite;
+  --animate-marquee: marquee 35s linear infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-bloom: bloom 10s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes bloom {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.08) translate(10px, -10px); }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+.paper-grain {
+  background-image: radial-gradient(rgba(28, 38, 33, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.text-shimmer {
+  background: linear-gradient(135deg, var(--color-forest) 0%, oklch(0.55 0.1 145) 50%, var(--color-forest) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

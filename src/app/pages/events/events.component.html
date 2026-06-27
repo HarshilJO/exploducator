@@ -1,0 +1,29 @@
+<app-page-hero
+  eyebrow="Exploducator Summits"
+  title='Where the <span class="text-gold">global education community</span> convenes.'
+  description="Curated summits and regional forums designed for high-level networking, strategy alignment and cross-border partnership creation."
+></app-page-hero>
+
+<section class="mx-auto max-w-5xl px-6 py-24">
+  <div class="space-y-6">
+    <div *ngFor="let s of summits; let i = index">
+      <app-reveal [delay]="i * 100">
+        <div class="group grid gap-6 ring-1 ring-midnight/10 p-8 transition-all hover:ring-gold md:grid-cols-4 md:items-center">
+          <div class="md:col-span-1">
+            <span class="font-mono text-xs uppercase tracking-[0.3em] text-gold">{{ s.date }}</span>
+            <p class="mt-1 font-mono text-xs text-muted-foreground">{{ s.loc }}</p>
+          </div>
+          <div class="md:col-span-2">
+            <h3 class="font-display text-2xl font-bold">{{ s.title }}</h3>
+            <p class="mt-2 text-sm text-muted-foreground">{{ s.desc }}</p>
+          </div>
+          <div class="md:col-span-1 md:text-right">
+            <span class="inline-block bg-midnight px-6 py-3 font-mono text-xs uppercase tracking-widest text-ivory transition-colors group-hover:bg-gold group-hover:text-midnight">
+              Register Interest
+            </span>
+          </div>
+        </div>
+      </app-reveal>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,460 @@
+<!-- HERO — magazine cover -->
+<section class="relative overflow-hidden bg-cream px-6 pt-12 pb-20 md:pt-20 md:pb-32 paper-grain">
+  <div class="pointer-events-none absolute -top-32 -left-40 size-[520px] rounded-full bg-sage/35 blur-3xl animate-bloom"></div>
+  <div class="pointer-events-none absolute -bottom-40 right-[-10%] size-[460px] rounded-full bg-blush/40 blur-3xl animate-float-slower"></div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <app-reveal>
+        <div class="inline-flex items-center gap-3 rounded-full border border-sage/40 bg-cream/70 px-4 py-1.5 backdrop-blur-sm">
+          <span class="size-1.5 rounded-full bg-forest animate-bloom"></span>
+          <span class="font-display text-[11px] font-medium uppercase tracking-[0.3em] text-forest">
+            Issue 01 · 2026
+          </span>
+        </div>
+      </app-reveal>
+
+      <app-reveal [delay]="120">
+        <h1 class="mt-7 font-display text-5xl font-medium leading-[0.98] tracking-tight text-ink text-balance md:text-7xl lg:text-[88px]">
+          A warm new chapter for <span class="font-serif italic font-normal text-shimmer">education</span>, written together.
+        </h1>
+      </app-reveal>
+
+      <app-reveal [delay]="220">
+        <p class="mt-8 max-w-xl text-lg leading-relaxed text-ink/70 md:text-xl">
+          Exploducator is a global education ecosystem — advisory, academy, media, research,
+          summits and foundation — built for the institutions and professionals shaping what's next.
+        </p>
+      </app-reveal>
+
+      <app-reveal [delay]="300">
+        <div class="mt-10 flex flex-wrap items-center gap-3">
+          <a
+            routerLink="/contact"
+            class="group inline-flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 text-sm font-medium text-cream shadow-[0_16px_40px_-18px_oklch(0.55_0.06_145/0.7)] transition-all duration-300 hover:translate-y-[-2px] hover:bg-ink"
+          >
+            Book a consultation
+            <span class="grid size-6 place-items-center rounded-full bg-cream/15 transition-transform group-hover:translate-x-0.5">→</span>
+          </a>
+          <a
+            routerLink="/founder-message"
+            class="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-cream px-7 py-3.5 text-sm font-medium text-ink transition-all duration-300 hover:border-forest hover:text-forest"
+          >
+            Read the founder's letter
+          </a>
+        </div>
+      </app-reveal>
+
+      <app-reveal [delay]="400">
+        <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-xs text-ink/55">
+          <span class="font-serif italic text-forest">Explore. Educate. Eclipse.</span>
+          <span class="hidden h-3 w-px bg-ink/15 sm:block"></span>
+          <span>Trusted across 25+ countries</span>
+        </div>
+      </app-reveal>
+    </div>
+
+    <!-- Hero aside — magazine cover card -->
+    <div class="lg:col-span-5">
+      <app-reveal variant="scale" [delay]="200">
+        <div class="relative mx-auto aspect-[4/5] max-w-md">
+          <!-- Stacked sage card -->
+          <div class="absolute inset-0 -rotate-3 rounded-[2.5rem] bg-sage/45 animate-float-slower"></div>
+          <!-- Main "cover" -->
+          <div class="relative flex h-full flex-col justify-between overflow-hidden rounded-[2.5rem] border border-sage/40 bg-gradient-to-br from-cream via-cream-warm to-sage-soft p-8 shadow-[0_30px_80px_-30px_oklch(0.28_0.035_150/0.35)] paper-grain">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-xs font-medium uppercase tracking-[0.3em] text-forest">The Atlas</span>
+              <span class="font-serif italic text-ink/60">№ 01</span>
+            </div>
+
+            <div>
+              <p class="font-serif text-2xl italic leading-snug text-ink">
+                "We're not building a platform. We're building a culture of global learning."
+              </p>
+              <p class="mt-4 font-display text-xs font-medium uppercase tracking-[0.25em] text-forest">
+                Aneesh Nair · Founder
+              </p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div *ngFor="let s of stats.slice(0, 3)" class="rounded-2xl bg-cream/80 p-3 text-center backdrop-blur-sm">
+                <div class="font-display text-xl font-semibold text-forest">{{ s.v }}</div>
+                <div class="text-[10px] uppercase tracking-widest text-ink/55">{{ s.l }}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating chips -->
+          <div class="absolute -left-6 top-12 hidden rounded-full border border-sage/40 bg-cream px-4 py-2 text-xs font-medium text-forest shadow-lg animate-float-slow md:flex">
+            ✦ 500+ partners
+          </div>
+          <div class="absolute -right-4 bottom-20 hidden rounded-full border border-blush/50 bg-cream px-4 py-2 text-xs font-medium text-ink shadow-lg animate-float-slower md:flex">
+            ◐ 6 pillars
+          </div>
+        </div>
+      </app-reveal>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<section aria-hidden class="overflow-hidden border-y border-sage/30 bg-cream py-5">
+  <div class="flex w-max gap-12 whitespace-nowrap animate-marquee">
+    <span *ngFor="let w of marqueeWords; let i = index" class="flex items-center gap-12 font-display text-2xl font-medium text-ink/30 md:text-3xl">
+      <span>{{ w }}</span>
+      <span class="size-1.5 rounded-full bg-sage"></span>
+    </span>
+  </div>
+</section>
+
+<!-- MAGAZINE FEATURE — Founder letter + 3 side stories -->
+<section class="mx-auto max-w-7xl px-6 py-24 md:py-32">
+  <app-reveal>
+    <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <span class="font-display text-xs font-medium uppercase tracking-[0.3em] text-forest">In this issue</span>
+        <h2 class="mt-3 font-display text-4xl font-medium tracking-tight md:text-5xl">
+          The stories <span class="font-serif italic text-forest">we're telling</span>
+        </h2>
+      </div>
+      <a routerLink="/newsroom" class="rounded-full border border-ink/15 px-5 py-2 text-sm text-ink/70 hover:border-forest hover:text-forest">
+        All stories →
+      </a>
+    </div>
+  </app-reveal>
+
+  <div class="grid gap-6 lg:grid-cols-5">
+    <!-- Featured -->
+    <div class="lg:col-span-3">
+      <app-reveal variant="left" class="h-full">
+        <a
+          routerLink="/founder-message"
+          class="group relative block h-full overflow-hidden rounded-[2rem] bg-gradient-to-br from-sage/45 via-sage-soft to-cream-warm p-10 transition-all duration-500 hover:translate-y-[-4px] hover:shadow-[0_30px_80px_-40px_oklch(0.55_0.06_145/0.7)] paper-grain"
+        >
+          <div class="absolute right-6 top-6 rounded-full bg-cream px-3 py-1 font-display text-[10px] font-medium uppercase tracking-widest text-forest">
+            Featured · Founder
+          </div>
+          <div class="mt-32 md:mt-48">
+            <p class="font-display text-xs font-medium uppercase tracking-[0.3em] text-forest">A letter</p>
+            <h3 class="mt-4 font-display text-3xl font-medium leading-tight text-ink md:text-4xl">
+              Why we're building Exploducator —
+              <span class="font-serif italic">and what we owe the next generation.</span>
+            </h3>
+            <p class="mt-6 max-w-lg text-ink/65">
+              An honest note on the state of international education, and a manifesto for the
+              decade ahead.
+            </p>
+            <span class="mt-8 inline-flex items-center gap-2 text-sm font-medium text-forest">
+              Read the letter →
+            </span>
+          </div>
+        </a>
+      </app-reveal>
+    </div>
+
+    <!-- Side stories -->
+    <div class="space-y-6 lg:col-span-2">
+      <app-reveal variant="right" [delay]="0">
+        <a
+          routerLink="/research"
+          class="group block rounded-3xl border border-ink/10 bg-card p-6 transition-all duration-500 hover:border-forest/60 hover:bg-sage-soft/40 hover:translate-y-[-2px]"
+        >
+          <div class="flex items-center justify-between font-display text-[10px] font-medium uppercase tracking-[0.25em] text-forest">
+            <span>Research</span>
+            <span class="text-ink/40">12 min read</span>
+          </div>
+          <h4 class="mt-4 font-display text-xl font-medium leading-snug text-ink">India Mobility Report 2026: five shifts</h4>
+          <span class="mt-4 inline-block text-sm text-forest opacity-0 transition-opacity group-hover:opacity-100">Open →</span>
+        </a>
+      </app-reveal>
+
+      <app-reveal variant="right" [delay]="100">
+        <a
+          routerLink="/podcast"
+          class="group block rounded-3xl border border-ink/10 bg-card p-6 transition-all duration-500 hover:border-forest/60 hover:bg-sage-soft/40 hover:translate-y-[-2px]"
+        >
+          <div class="flex items-center justify-between font-display text-[10px] font-medium uppercase tracking-[0.25em] text-forest">
+            <span>Podcast</span>
+            <span class="text-ink/40">EP 18 · 44 min</span>
+          </div>
+          <h4 class="mt-4 font-display text-xl font-medium leading-snug text-ink">Re-imagining counselor networks globally</h4>
+          <span class="mt-4 inline-block text-sm text-forest opacity-0 transition-opacity group-hover:opacity-100">Open →</span>
+        </a>
+      </app-reveal>
+
+      <app-reveal variant="right" [delay]="200">
+        <a
+          routerLink="/events"
+          class="group block rounded-3xl border border-ink/10 bg-card p-6 transition-all duration-500 hover:border-forest/60 hover:bg-sage-soft/40 hover:translate-y-[-2px]"
+        >
+          <div class="flex items-center justify-between font-display text-[10px] font-medium uppercase tracking-[0.25em] text-forest">
+            <span>Summit</span>
+            <span class="text-ink/40">Save the date</span>
+          </div>
+          <h4 class="mt-4 font-display text-xl font-medium leading-snug text-ink">Global Summit returns to Dubai this November</h4>
+          <span class="mt-4 inline-block text-sm text-forest opacity-0 transition-opacity group-hover:opacity-100">Open →</span>
+        </a>
+      </app-reveal>
+    </div>
+  </div>
+</section>
+
+<!-- SIX PILLARS — bento -->
+<section class="bg-cream-warm px-6 py-24 md:py-32 paper-grain">
+  <div class="mx-auto max-w-7xl">
+    <app-reveal>
+      <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <span class="font-display text-xs font-medium uppercase tracking-[0.3em] text-forest">The structure</span>
+          <h2 class="mt-3 font-display text-4xl font-medium tracking-tight md:text-5xl">
+            Six pillars, <span class="font-serif italic text-forest">one ecosystem.</span>
+          </h2>
+        </div>
+        <p class="max-w-md text-ink/65">
+          Each pillar is a discipline of its own — together they form a connected home for the
+          global education community.
+        </p>
+      </div>
+    </app-reveal>
+
+    <div class="grid gap-5 lg:grid-cols-6">
+      <div *ngFor="let p of pillars; let i = index" [class]="p.span">
+        <app-reveal [delay]="i * 80" class="h-full">
+          <a
+            [routerLink]="p.to"
+            class="group relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] border border-ink/10 bg-card p-8 transition-all duration-500 hover:-translate-y-1 hover:border-forest/40 hover:shadow-[0_24px_60px_-30px_oklch(0.55_0.06_145/0.55)]"
+          >
+            <div class="flex items-center justify-between">
+              <span class="grid size-12 place-items-center rounded-full bg-sage/40 font-display text-sm font-semibold text-forest transition-all duration-500 group-hover:bg-forest group-hover:text-cream">
+                {{ p.n }}
+              </span>
+              <span class="font-display text-[10px] font-medium uppercase tracking-[0.3em] text-ink/40">
+                {{ p.tag }}
+              </span>
+            </div>
+            <div class="mt-12">
+              <h3 class="font-display text-2xl font-medium leading-tight text-ink md:text-3xl">
+                {{ p.title }}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-ink/65">{{ p.body }}</p>
+            </div>
+          </a>
+        </app-reveal>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL IMPACT — sage pill band -->
+<section class="px-6 py-24">
+  <div class="mx-auto max-w-7xl">
+    <app-reveal variant="scale">
+      <div class="grid items-center gap-8 rounded-[2.5rem] bg-gradient-to-br from-forest via-forest to-ink p-10 text-cream md:grid-cols-4 md:p-14">
+        <div *ngFor="let s of stats" class="border-cream/15 md:border-l md:first:border-l-0 md:pl-8">
+          <div class="font-display text-5xl font-medium md:text-6xl">{{ s.v }}</div>
+          <div class="mt-2 text-xs uppercase tracking-[0.25em] text-cream/60">{{ s.l }}</div>
+        </div>
+      </div>
+    </app-reveal>
+  </div>
+</section>
+
+<!-- CERTIFICATION LADDER — horizontal path -->
+<section class="mx-auto max-w-6xl px-6 py-24 md:py-32">
+  <app-reveal>
+    <div class="mb-16 text-center">
+      <span class="font-display text-xs font-medium uppercase tracking-[0.3em] text-forest">Academy</span>
+      <h2 class="mt-3 font-display text-4xl font-medium tracking-tight md:text-5xl">
+        A career path that <span class="font-serif italic text-forest">travels with you.</span>
+      </h2>
+    </div>
+  </app-reveal>
+
+  <div class="relative">
+    <div class="absolute left-6 top-6 hidden h-px w-[calc(100%-3rem)] bg-gradient-to-r from-sage via-forest to-sage md:block"></div>
+    <div class="grid gap-6 md:grid-cols-5">
+      <div *ngFor="let lv of levels; let i = index">
+        <app-reveal [delay]="i * 120">
+          <div class="group relative text-center">
+            <div
+              [class]="'relative z-10 mx-auto grid size-12 place-items-center rounded-full font-display text-sm font-semibold transition-all duration-500 ' + (i === levels.length - 1 ? 'bg-forest text-cream shadow-[0_8px_30px_-8px_oklch(0.55_0.06_145/0.7)]' : 'bg-cream-warm text-forest ring-1 ring-sage group-hover:bg-sage group-hover:text-ink')"
+            >
+              {{ lv.l }}
+            </div>
+            <h4 class="mt-5 font-display text-[15px] font-medium leading-tight text-ink">
+              {{ lv.t }}
+            </h4>
+          </div>
+        </app-reveal>
+      </div>
+    </div>
+  </div>
+
+  <app-reveal [delay]="300">
+    <div class="mt-14 text-center">
+      <a
+        routerLink="/certifications"
+        class="inline-flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 text-sm font-medium text-cream transition-all hover:translate-y-[-2px] hover:bg-ink"
+      >
+        Explore the full framework →
+      </a>
+    </div>
+  </app-reveal>
+</section>
+
+<!-- VOICES — pull quote -->
+<section class="bg-cream-warm px-6 py-24 md:py-32 paper-grain">
+  <div class="mx-auto max-w-4xl text-center">
+    <app-reveal>
+      <span class="font-display text-xs font-medium uppercase tracking-[0.3em] text-forest">Voices</span>
+    </app-reveal>
+    <app-reveal [delay]="120">
+      <blockquote class="mt-6 font-serif text-3xl italic leading-snug text-ink md:text-5xl">
+        "Exploducator gave our recruitment team a global vocabulary. Within a year we'd doubled
+        the credibility of our brand across three new markets."
+      </blockquote>
+    </app-reveal>
+    <app-reveal [delay]="220">
+      <figcaption class="mt-10 inline-flex items-center gap-4">
+        <span class="grid size-12 place-items-center rounded-full bg-sage/50 font-display font-medium text-forest">EV</span>
+        <span class="text-left">
+          <p class="font-display font-medium">Dr. Elena Vance</p>
+          <p class="text-xs uppercase tracking-[0.25em] text-ink/55">Vice-Chancellor · Northbridge University</p>
+        </span>
+      </figcaption>
+    </app-reveal>
+  </div>
+</section>
+
+<!-- RESEARCH SHELF — horizontal scroll -->
+<section class="py-24 md:py-32">
+  <div class="mx-auto max-w-7xl px-6">
+    <app-reveal>
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <span class="font-display text-xs font-medium uppercase tracking-[0.3em] text-forest">The shelf</span>
+          <h2 class="mt-3 font-display text-4xl font-medium tracking-tight md:text-5xl">
+            Research <span class="font-serif italic text-forest">to read & cite.</span>
+          </h2>
+        </div>
+        <a routerLink="/research" class="rounded-full border border-ink/15 px-5 py-2 text-sm text-ink/70 hover:border-forest hover:text-forest">
+          All reports →
+        </a>
+      </div>
+    </app-reveal>
+  </div>
+  <div class="mx-auto max-w-[100rem] overflow-x-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <div class="flex min-w-max gap-5 pb-4">
+      <div *ngFor="let r of reports; let i = index">
+        <app-reveal [delay]="i * 80">
+          <article class="group w-64 shrink-0">
+            <div class="relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-forest to-ink p-6 text-cream transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_30px_60px_-30px_oklch(0.55_0.06_145/0.6)]">
+              <div class="flex justify-between text-[10px] font-medium uppercase tracking-[0.25em]">
+                <span class="text-sage">{{ r.kind }}</span>
+                <span class="text-cream/60">'{{ r.year }}</span>
+              </div>
+              <div>
+                <p class="font-serif text-xs italic text-sage">Exploducator Research</p>
+                <h4 class="mt-2 font-display text-xl font-medium leading-tight">{{ r.title }}</h4>
+              </div>
+            </div>
+            <p class="mt-4 text-xs text-ink/55">Download whitepaper · 24 pp.</p>
+          </article>
+        </app-reveal>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PODCAST CORNER -->
+<section class="bg-cream-warm px-6 py-24 paper-grain">
+  <div class="mx-auto max-w-7xl">
+    <app-reveal>
+      <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <span class="font-display text-xs font-medium uppercase tracking-[0.3em] text-forest">The podcast</span>
+          <h2 class="mt-3 font-display text-4xl font-medium tracking-tight md:text-5xl">
+            Listening <span class="font-serif italic text-forest">notes.</span>
+          </h2>
+        </div>
+        <a routerLink="/podcast" class="rounded-full border border-ink/15 px-5 py-2 text-sm text-ink/70 hover:border-forest hover:text-forest">
+          All episodes →
+        </a>
+      </div>
+    </app-reveal>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      <div *ngFor="let p of podcasts; let i = index">
+        <app-reveal [delay]="i * 100" class="h-full">
+          <article class="group flex h-full flex-col rounded-3xl border border-ink/10 bg-card p-6 transition-all duration-500 hover:-translate-y-1 hover:border-forest/40 hover:shadow-[0_20px_60px_-30px_oklch(0.55_0.06_145/0.5)]">
+            <div class="flex items-center gap-4">
+              <div class="relative grid size-16 place-items-center rounded-full bg-gradient-to-br from-sage to-forest text-cream">
+                <span class="ml-1 text-lg">▶</span>
+                <span class="absolute inset-0 -m-2 animate-spin-slow rounded-full border border-dashed border-sage/60"></span>
+              </div>
+              <div>
+                <p class="font-display text-[10px] font-medium uppercase tracking-[0.25em] text-forest">{{ p.series }}</p>
+                <p class="mt-1 text-xs text-ink/50">{{ p.ep }} · {{ p.time }}</p>
+              </div>
+            </div>
+            <h4 class="mt-6 flex-1 font-display text-xl font-medium leading-snug text-ink">{{ p.title }}</h4>
+            <span class="mt-6 text-sm text-forest opacity-0 transition-opacity group-hover:opacity-100">Play episode →</span>
+          </article>
+        </app-reveal>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="px-6 py-20">
+  <div class="mx-auto max-w-7xl">
+    <app-reveal>
+      <p class="text-center font-display text-xs font-medium uppercase tracking-[0.3em] text-ink/45">
+        Trusted by institutions and partners around the world
+      </p>
+    </app-reveal>
+    <app-reveal [delay]="120">
+      <div class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-6">
+        <div *ngFor="let p of partners" class="rounded-2xl border border-ink/10 bg-card px-5 py-4 text-center font-display text-sm font-medium text-ink/55 transition-colors hover:border-forest hover:text-forest">
+          {{ p }}
+        </div>
+      </div>
+    </app-reveal>
+  </div>
+</section>
+
+<!-- CTA SPREAD -->
+<section class="px-6 pb-24">
+  <div class="mx-auto max-w-7xl">
+    <app-reveal variant="scale">
+      <div class="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-sage/60 via-sage-soft to-cream p-12 md:p-20 paper-grain">
+        <div class="pointer-events-none absolute -top-20 right-10 size-60 rounded-full bg-blush/40 blur-3xl animate-float-slow"></div>
+        <div class="pointer-events-none absolute -bottom-20 left-10 size-60 rounded-full bg-forest/20 blur-3xl animate-float-slower"></div>
+        <div class="relative grid items-center gap-10 md:grid-cols-5">
+          <div class="md:col-span-3">
+            <span class="font-display text-xs font-medium uppercase tracking-[0.3em] text-forest">Begin</span>
+            <h2 class="mt-4 font-display text-4xl font-medium leading-tight text-ink md:text-6xl text-balance">
+              Let's design the next chapter of your institution
+              <span class="font-serif italic text-forest">together.</span>
+            </h2>
+          </div>
+          <div class="flex flex-col gap-3 md:col-span-2 md:items-end">
+            <a
+              routerLink="/contact"
+              class="rounded-full bg-forest px-8 py-4 text-center text-sm font-medium text-cream shadow-[0_16px_40px_-18px_oklch(0.55_0.06_145/0.7)] transition-all hover:translate-y-[-2px] hover:bg-ink"
+            >
+              Book a consultation
+            </a>
+            <a
+              routerLink="/partnerships"
+              class="rounded-full border border-ink/20 bg-cream/70 px-8 py-4 text-center text-sm font-medium text-ink transition-all hover:border-forest hover:text-forest"
+            >
+              Become a partner
+            </a>
+          </div>
+        </div>
+      </div>
+    </app-reveal>
+  </div>
+</section>

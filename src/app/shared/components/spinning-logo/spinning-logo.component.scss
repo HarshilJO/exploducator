@@ -1,0 +1,17 @@
+svg {
+  filter: drop-shadow(0 0 10px var(--logo-stroke, var(--color-forest)));
+  transition: filter 0.5s ease;
+}
+
+path, line {
+  stroke: var(--logo-stroke, var(--color-forest));
+  stroke-width: 8;
+  stroke-linecap: square;
+  stroke-linejoin: round;
+  fill: none;
+  transition: stroke 0.5s ease;
+}
+
+.bottom-curve {
+  stroke-linecap: round;
+}

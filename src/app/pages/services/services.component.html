@@ -1,0 +1,22 @@
+<app-page-hero
+  eyebrow="All Services"
+  title='How we support the <span class="text-gold">education ecosystem.</span>'
+  description="Comprehensive solutions designed to elevate institutions, empower professionals and inform policy."
+></app-page-hero>
+
+<section class="mx-auto max-w-5xl px-6 py-24">
+  <div class="grid gap-6 md:grid-cols-2">
+    <div *ngFor="let s of list; let i = index">
+      <app-reveal [delay]="i * 80" class="h-full">
+        <a [routerLink]="s.link" class="group block ring-1 ring-midnight/10 p-8 transition-all hover:ring-gold hover:bg-midnight hover:text-ivory h-full flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs text-gold">0{{ i + 1 }}</span>
+            <h3 class="mt-4 font-display text-2xl font-bold">{{ s.title }}</h3>
+            <p class="mt-2 text-sm opacity-70">{{ s.desc }}</p>
+          </div>
+          <span class="mt-8 font-mono text-xs uppercase tracking-widest text-gold opacity-0 transition-opacity group-hover:opacity-100">Explore →</span>
+        </a>
+      </app-reveal>
+    </div>
+  </div>
+</section>

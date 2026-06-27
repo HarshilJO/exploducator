@@ -1,0 +1,18 @@
+<app-page-hero
+  eyebrow="Exploducator Advisory"
+  title='Strategic counsel for <span class="text-gold">global growth.</span>'
+  description="Trusted by chancellors, recruitment heads and policy makers to enter new markets, attract students and build durable partnerships."
+></app-page-hero>
+
+<section class="mx-auto max-w-6xl px-6 py-24">
+  <div class="grid gap-px bg-midnight/10 md:grid-cols-2 lg:grid-cols-3">
+    <div *ngFor="let s of services; let i = index">
+      <app-reveal [delay]="i * 60" class="h-full">
+        <div class="group bg-ivory p-8 transition-colors hover:bg-midnight hover:text-ivory h-full">
+          <span class="font-mono text-[10px] text-gold">0{{ i + 1 }}</span>
+          <h3 class="mt-4 font-display text-lg font-bold">{{ s }}</h3>
+        </div>
+      </app-reveal>
+    </div>
+  </div>
+</section>

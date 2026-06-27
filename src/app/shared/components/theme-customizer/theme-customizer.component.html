@@ -1,0 +1,122 @@
+<!-- FLOATING ACTION CONTROLS (Bottom Right) -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col items-center gap-3">
+  <!-- Scroll to top button -->
+  <button
+    *ngIf="showScrollTop"
+    (click)="scrollToTop()"
+    type="button"
+    aria-label="Scroll to top"
+    class="grid size-12 place-items-center rounded-full border border-sage/60 bg-cream/90 text-forest shadow-[0_10px_25px_-5px_oklch(0.28_0.05_150/0.25)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-forest hover:text-cream"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <!-- Theme Customizer Option Button -->
+  <button
+    (click)="togglePanel()"
+    type="button"
+    aria-label="Customize Theme & Fonts"
+    class="group relative grid size-14 place-items-center rounded-full border-2 border-forest/40 bg-forest text-cream shadow-[0_12px_30px_-5px_oklch(0.28_0.08_145/0.4)] transition-all duration-300 hover:scale-105 hover:bg-ink"
+  >
+    <app-spinning-logo [size]="28" strokeColor="var(--color-cream)" class="pointer-events-none"></app-spinning-logo>
+    <span class="absolute -top-1 -right-1 flex size-4">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+      <span class="relative inline-flex rounded-full size-4 bg-gold"></span>
+    </span>
+  </button>
+</div>
+
+<!-- BACKDROP -->
+<div
+  *ngIf="isOpen"
+  (click)="closePanel()"
+  class="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm transition-opacity duration-300"
+></div>
+
+<!-- SLIDE-OVER CUSTOMIZER PANEL -->
+<div
+  [class]="'fixed top-0 right-0 z-50 h-full w-full max-w-sm overflow-y-auto border-l border-sage/40 bg-cream/95 p-6 text-ink shadow-2xl backdrop-blur-2xl transition-transform duration-500 ease-out ' + (isOpen ? 'translate-x-0' : 'translate-x-full')"
+>
+  <div class="flex items-center justify-between border-b border-sage/30 pb-4">
+    <div class="flex items-center gap-3">
+      <app-spinning-logo [size]="28"></app-spinning-logo>
+      <div>
+        <h3 class="font-display text-lg font-bold">Design Studio</h3>
+        <p class="font-mono text-[10px] uppercase tracking-widest text-forest">Live Theme Switcher</p>
+      </div>
+    </div>
+    <button
+      (click)="closePanel()"
+      type="button"
+      aria-label="Close customizer"
+      class="grid size-8 place-items-center rounded-full hover:bg-sage/40"
+    >
+      ✕
+    </button>
+  </div>
+
+  <!-- COLOR PALETTES -->
+  <div class="mt-6">
+    <div class="flex items-center justify-between">
+      <span class="font-mono text-xs uppercase tracking-[0.25em] text-forest">Color Palettes</span>
+      <button
+        (click)="themeService.resetToDefault()"
+        class="text-xs text-ink/60 underline hover:text-forest"
+      >
+        Reset Default
+      </button>
+    </div>
+
+    <div class="mt-4 grid grid-cols-1 gap-3">
+      <button
+        *ngFor="let p of palettes"
+        (click)="selectPalette(p)"
+        type="button"
+        [class]="'flex items-center justify-between rounded-2xl border p-3.5 text-left transition-all duration-300 ' + (themeService.activePalette().id === p.id ? 'border-forest bg-sage/30 shadow-md ring-1 ring-forest' : 'border-sage/40 bg-card hover:border-forest/60 hover:bg-sage/10')"
+      >
+        <div class="flex items-center gap-3">
+          <!-- Color Swatches -->
+          <div class="flex -space-x-2 overflow-hidden rounded-full border border-ink/10 p-0.5">
+            <span class="inline-block size-6 rounded-full shadow-inner" [style.backgroundColor]="p.forest"></span>
+            <span class="inline-block size-6 rounded-full shadow-inner" [style.backgroundColor]="p.sage"></span>
+            <span class="inline-block size-6 rounded-full shadow-inner" [style.backgroundColor]="p.creamWarm"></span>
+          </div>
+          <span class="font-display text-sm font-semibold">{{ p.name }}</span>
+        </div>
+        <span *ngIf="themeService.activePalette().id === p.id" class="text-xs font-bold text-forest">✓ Active</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- TYPOGRAPHY FONTS -->
+  <div class="mt-8 border-t border-sage/30 pt-6">
+    <span class="font-mono text-xs uppercase tracking-[0.25em] text-forest">Typography Mode</span>
+    <div class="mt-4 grid grid-cols-1 gap-2.5">
+      <button
+        *ngFor="let f of fonts"
+        (click)="selectFont(f)"
+        type="button"
+        [class]="'flex items-center justify-between rounded-2xl border p-3.5 text-left transition-all duration-300 ' + (themeService.activeFont().id === f.id ? 'border-forest bg-sage/30 shadow-md ring-1 ring-forest' : 'border-sage/40 bg-card hover:border-forest/60 hover:bg-sage/10')"
+      >
+        <div>
+          <div class="font-display text-sm font-semibold">{{ f.name }}</div>
+          <div class="mt-0.5 font-mono text-[10px] text-ink/60">Heading · Body · Editorial</div>
+        </div>
+        <span *ngIf="themeService.activeFont().id === f.id" class="text-xs font-bold text-forest">✓</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- LIVE PREVIEW CARD -->
+  <div class="mt-8 rounded-3xl border border-sage/40 bg-card p-5 shadow-inner">
+    <div class="flex items-center gap-2">
+      <app-spinning-logo [size]="20"></app-spinning-logo>
+      <span class="font-mono text-[10px] uppercase tracking-widest text-forest">Live Feedback</span>
+    </div>
+    <p class="mt-2 font-serif text-sm italic text-ink/80">
+      "When palette changes, everything adapts instantly with incredible contrast and harmony."
+    </p>
+  </div>
+</div>

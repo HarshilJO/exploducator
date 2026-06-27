@@ -1,0 +1,32 @@
+<app-page-hero
+  eyebrow="Certification Framework"
+  title='Credentials that <span class="text-gold">travel with you.</span>'
+  description="Five globally recognised levels defining what excellence looks like across the international education profession."
+></app-page-hero>
+
+<section class="mx-auto max-w-5xl px-6 py-24">
+  <div class="space-y-4">
+    <div *ngFor="let lv of levels; let i = index">
+      <app-reveal [delay]="i * 80">
+        <div [class]="'flex items-center gap-6 p-6 transition-all md:gap-10 ' + (i === levels.length - 1 ? 'border-l-4 border-gold bg-gold/5 ring-1 ring-gold' : 'ring-1 ring-midnight/5 hover:bg-midnight hover:text-ivory')">
+          <span class="font-mono text-xl text-gold">{{ lv.l }}</span>
+          <div class="flex-1">
+            <h4 class="font-display font-bold">{{ lv.t }}</h4>
+            <p class="mt-1 text-xs opacity-70">{{ lv.d }}</p>
+          </div>
+        </div>
+      </app-reveal>
+    </div>
+  </div>
+
+  <app-reveal [delay]="300">
+    <div class="mt-20">
+      <span class="font-mono text-xs uppercase tracking-[0.3em] text-gold">Each program includes</span>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <span *ngFor="let inc of includes" class="border border-midnight/10 px-4 py-2 font-mono text-[11px] uppercase tracking-widest">
+          {{ inc }}
+        </span>
+      </div>
+    </div>
+  </app-reveal>
+</section>

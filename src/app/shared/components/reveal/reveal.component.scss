@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+
+:host([data-reveal="up"]) .reveal-wrapper:not(.is-visible) {
+  transform: translateY(32px);
+}
+:host([data-reveal="down"]) .reveal-wrapper:not(.is-visible) {
+  transform: translateY(-32px);
+}
+:host([data-reveal="left"]) .reveal-wrapper:not(.is-visible) {
+  transform: translateX(32px);
+}
+:host([data-reveal="right"]) .reveal-wrapper:not(.is-visible) {
+  transform: translateX(-32px);
+}
+:host([data-reveal="scale"]) .reveal-wrapper:not(.is-visible) {
+  transform: scale(0.92);
+}

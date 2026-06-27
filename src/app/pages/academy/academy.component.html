@@ -1,0 +1,43 @@
+<app-page-hero
+  eyebrow="Exploducator Academy"
+  title='The global standard for <span class="text-gold">education professionals.</span>'
+  description="A modern academy designed to certify, develop and connect the people building the future of international education."
+></app-page-hero>
+
+<section class="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-2">
+  <app-reveal variant="left">
+    <div>
+      <span class="font-mono text-xs uppercase tracking-[0.3em] text-gold">Learning Formats</span>
+      <ul class="mt-6 space-y-3">
+        <li *ngFor="let f of formats" class="flex items-center gap-3 border-b border-midnight/10 pb-3 font-display text-lg">
+          <span class="size-1.5 rounded-full bg-gold"></span> {{ f }}
+        </li>
+      </ul>
+    </div>
+  </app-reveal>
+  <app-reveal variant="right" [delay]="120">
+    <div>
+      <span class="font-mono text-xs uppercase tracking-[0.3em] text-gold">Who It's For</span>
+      <ul class="mt-6 space-y-3">
+        <li *ngFor="let f of audience" class="flex items-center gap-3 border-b border-midnight/10 pb-3 font-display text-lg">
+          <span class="size-1.5 rounded-full bg-gold"></span> {{ f }}
+        </li>
+      </ul>
+    </div>
+  </app-reveal>
+</section>
+
+<section class="bg-midnight px-6 py-24 text-ivory">
+  <div class="mx-auto max-w-4xl text-center">
+    <app-reveal>
+      <h2 class="font-display text-4xl font-bold tracking-tighter md:text-5xl text-balance">
+        Five levels. One recognised global path.
+      </h2>
+    </app-reveal>
+    <app-reveal [delay]="120">
+      <a routerLink="/certifications" class="mt-10 inline-block bg-gold px-8 py-4 text-xs font-semibold uppercase tracking-widest text-midnight hover:bg-ivory">
+        View Certification Framework
+      </a>
+    </app-reveal>
+  </div>
+</section>
